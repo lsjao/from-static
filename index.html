@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Static: how AI makes images and music</title>
+<meta name="description" content="How AI turns random noise into pictures and songs, and who should be paid for it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <p class="kicker">A talk in one page</p>
+  <h1>From static to art</h1>
+  <p class="lede">How AI makes images and music, and who should be paid for it.</p>
+  <a class="down" href="#static">Start scrolling</a>
+</header>
+
+<main>
+
+<section id="static">
+  <h2>1. Start with static</h2>
+  <p>Every picture an AI draws begins as random noise, the grey fizz of an untuned TV. The model's job is to turn that fizz into something that looks like the real world.</p>
+  <p>Drag the slider to watch the idea run in reverse. A clean picture slowly dissolves into pure static. The model learns to walk the same path backwards.</p>
+
+  <figure class="demo">
+    <canvas id="cv" width="320" height="200" aria-label="A sunset picture that dissolves into noise as the slider moves" role="img"></canvas>
+    <div class="ctrl">
+      <label for="t">Clean picture</label>
+      <input id="t" type="range" min="0" max="1000" value="0" aria-label="Amount of noise">
+      <label for="t">Pure static</label>
+    </div>
+    <div class="row">
+      <button id="add" type="button">Add noise</button>
+      <button id="rem" type="button">Remove noise</button>
+      <output id="readout">t = 0.00</output>
+    </div>
+    <figcaption>At each step the picture is a blend: <b>x = (1 − t) · picture + t · noise</b>. A diffusion model is trained to guess the noise at every t, so it can subtract it step by step.</figcaption>
+  </figure>
+</section>
+
+<section id="recipes">
+  <h2>2. Three ways to teach a machine what "real" looks like</h2>
+  <p>A model first studies millions of real examples. Then it makes new ones that look like they belong. Three recipes cover most of the field.</p>
+
+  <div class="cards">
+    <article>
+      <h3>Squeeze and rebuild</h3>
+      <p class="tag">Autoencoder, VAE</p>
+      <p>Shrink a photo into a short code, then rebuild the photo from that code. A VAE adds a little randomness to the code. Pick a fresh random code and the decoder draws a picture it has never seen.</p>
+    </article>
+    <article>
+      <h3>Forger and cop</h3>
+      <p class="tag">GAN</p>
+      <p>One network forges images. A second network tries to spot the fakes. Both improve until the cop can only guess, right half the time. This is where early deepfakes came from.</p>
+    </article>
+    <article>
+      <h3>Static to picture</h3>
+      <p class="tag">Diffusion, flow matching</p>
+      <p>Add noise to real images in small steps, and train a network to predict that noise. To create, start from static and subtract the predicted noise a little at a time. Stable Diffusion is named after this family.</p>
+    </article>
+  </div>
+</section>
+
+<section id="music">
+  <h2>3. Music works the same way</h2>
+  <p>Sound can be drawn as a picture called a spectrogram, with time across and pitch up the side. It can also be chopped into small pieces and treated like words. Either way, a model studies many real songs and learns what music looks like in that form.</p>
+  <p>A typed prompt such as "sad piano, slow" works like a label on the training examples. The model leans toward audio that matched similar labels. Companies like Suno do not publish their exact recipe, so which path they take is not public.</p>
+</section>
+
+<section id="copy">
+  <h2>4. Does the model copy?</h2>
+  <p>It depends on how much it learned. In a toy spiral example from our class notes, a model trained on 10 points reproduced those exact 10 points. Trained on 40, it produced new points that fit the same shape.</p>
+  <p>That gap sits at the center of the lawsuits below. If a model can only generalize, courts may treat training differently than if it can reproduce what it saw.</p>
+</section>
+
+<section id="ethics">
+  <h2>5. Who gets paid?</h2>
+  <p>The techniques are fun. The training data belongs to someone. Here is where the main cases stand, based on news reports through December 2026.</p>
+
+  <ol class="timeline">
+    <li><span class="when">Jun 2024</span><div><b>Universal and Sony sue Suno.</b> Suno argues that training on recordings is fair use. A second suit later alleges copying of 60,202 recordings.</div></li>
+    <li><span class="when">Nov 2025</span><div><b>Warner settles with Suno</b> and signs a licensing deal. Suno will limit downloads to paying users.</div></li>
+    <li><span class="when">Nov 2025</span><div><b>Getty v Stability AI, UK.</b> The judge found the model does not store or reproduce the works. Getty won narrowly on trademark and may appeal.</div></li>
+    <li><span class="when">2026</span><div><b>Eminem's publisher sues Suno</b> for $47.7 million. Suno acknowledged that users could put artist names in prompts since January 2026.</div></li>
+    <li><span class="when">Jul 31, 2026</span><div><b>Munich court sides with GEMA</b> against Suno. Courts in different countries are reaching different answers.</div></li>
+    <li><span class="when">Also</span><div>Disney and Universal sued Midjourney. Anthropic agreed to pay $1.5 billion to settle a class action by authors.</div></li>
+  </ol>
+
+  <h3>Faces and voices</h3>
+  <p>US federal law now bans non-consensual sexually explicit images, including AI forgeries. 31 states have election deepfake laws. The EU AI Act's disclosure rule for AI-generated content (Article 50) has applied since August 2, 2026.</p>
+
+  <p class="note">These cases are still moving and I read news coverage, not the court rulings. Check each one before you rely on it.</p>
+</section>
+
+<section id="close">
+  <h2>6. One math, two uses</h2>
+  <p>The same noise-to-picture process makes a poster, a song, or a fake video of a real person. The math does not choose. The people who train and use it do.</p>
+  <p>Three questions are worth asking about any AI image or song:</p>
+  <ul class="qs">
+    <li>Whose work was it trained on?</li>
+    <li>Were they asked, and were they paid?</li>
+    <li>Can you tell it is AI?</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Built from AI 222 class notes on autoencoders, VAEs, GANs, diffusion and flow matching.</p>
+  <p>Legal sources: Music Business Worldwide, Forbes, Fast Company, Press Gazette, Bloomberg Law, Reality Defender.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
